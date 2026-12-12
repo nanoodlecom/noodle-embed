@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Copy a working greeting from the README or try the two-shot edit in the demo.
+- Read complete step labels and connections on small screens. The preview
+  stacks columns when space is tight and lists every step below the diagram.
+- Check the README, demo and editable workflows in a browser before release.
+
 ## 0.1.1
 
 - Cancel superseded or disconnected share decodes and prevent stale renders.

@@ -132,3 +132,29 @@ test("decoder rejects an already cancelled operation", async () => {
   controller.abort();
   await assert.rejects(decodeShareUrl(fragment("A"), { signal: controller.signal }), { name: "AbortError" });
 });
+
+test("a shortcut leads to the right exercise without claiming to have a preview", async () => {
+  const el = mount("https://nanoodle.com/#library=inspect-four-frames");
+  await tick();
+  assert.match(el.shadowRoot.innerHTML, /shortcut opens in the editor/);
+  assert.match(el.shadowRoot.innerHTML, /class="open" href="https:\/\/nanoodle.com\/#library=inspect-four-frames"/);
+});
+
+test("long labels expand their cards and private fields stay out of the step list", async () => {
+  const graph = {
+    nodes:[
+      {id:"a", type:"text", x:0, y:0, name:"<Example>", fields:{ text:"hidden prompt" }},
+      {id:"b", type:"join", x:380, y:0},
+    ],
+    links:[{from:{node:"a"},to:{node:"b"}}],
+  };
+  const el = mount("#j=" + Buffer.from(JSON.stringify(graph)).toString("base64url"));
+  el.shadowRoot.querySelectorAll = () => [{ scrollHeight:95 }];
+  await tick();
+  const html = el.shadowRoot.innerHTML;
+  assert.match(html, /--card-height:111px/);
+  assert.match(html, /&lt;Example&gt;/);
+  assert.doesNotMatch(html, /hidden prompt|<Example>/);
+  assert.match(html, /2 steps · 1 connection/);
+  assert.match(html, /From step 1/);
+});

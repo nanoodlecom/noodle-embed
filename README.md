@@ -1,84 +1,111 @@
-# noodle-embed
+# Preview a Nanoodle workflow on your page
 
-**Embed a [nanoodle](https://nanoodle.com) workflow in any page.** One ES
-module, zero dependencies. Drop a share link into a `<noodle-embed>` tag and
-readers see the workflow — nodes, wires, labels — rendered read-only right in
-your post, with an **Open in nanoodle →** button that loads the real thing on
-their canvas, ready to run or remix.
+Give readers a diagram they can follow before opening the editor.
+`<noodle-embed>` reads the graph from a share link and draws it in the
+browser. The preview is read-only. It doesn't run steps or need an API key.
 
-```html
-<script type="module" src="noodle-embed.mjs"></script>
-<noodle-embed src="https://nanoodle.com/#g=H4sIAAAA..."></noodle-embed>
-```
+## Try a greeting
 
-That's the whole integration.
-
-## Why this exists
-
-A nanoodle share link carries the **entire workflow inside the URL fragment**
-— nothing is uploaded, nothing is hosted. That's great for privacy and
-terrible for previews: pasted into a blog post, the link is just a wall of
-base64. noodle-embed decodes that fragment **locally in the reader's
-browser** (no fetch, no analytics, nothing leaves the page — the same promise
-nanoodle itself makes) and draws the graph, so the workflow is visible where
-your readers already are.
-
-## Usage
+1. Save [noodle-embed.mjs](https://raw.githubusercontent.com/nanoodlecom/noodle-embed/main/noodle-embed.mjs)
+   in an empty folder. This is the current source. The published
+   [npm package](https://www.npmjs.com/package/noodle-embed) has its own release schedule.
+2. Save the following as `index.html` beside the module. The link contains
+   the complete [greeting workflow](https://nanoodle.com/guide/greeting.json).
 
 ```html
-<script type="module" src="noodle-embed.mjs"></script>
-
-<!-- a workflow link (#g= / #j=) or an app link (#a=) -->
-<noodle-embed src="https://nanoodle.com/#g=..."></noodle-embed>
-
-<!-- taller canvas for stacked graphs (default 340, clamped 160–1200) -->
-<noodle-embed src="https://nanoodle.com/play#a=..." height="480"></noodle-embed>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My first workflow</title>
+<script type="module" src="./noodle-embed.mjs"></script>
+<h1>Make a greeting</h1>
+<noodle-embed height="232" src="https://nanoodle.com/#g=H4sIAAAAAAAC_5WPQQ7CIBBFr6KzZmGpKy6gdzAuapgalEJDibZpuLszaUgxaUxcDR8-b_6f4QWqEuCMBnUUYHnWpL3GAdRlBr4AV4GAOPVI54hjJDWS_yBgWkZr0Gr6MC_PCs5orYeURCbIn4QtxNsHq_clo14ZD28cKdd0rE4BMRp3z9QFK-UXdsCerGJHxCs3dc-ioeWGbfAdO7l9bt37EHPmROt9aahXQ1MEtXIDJv-A3Thj-gDGxx5TnQEAAA"></noodle-embed>
+</html>
 ```
 
-Attributes:
+3. Start a local server in that folder so the browser can load the module.
 
-| attribute | what it does |
-|---|---|
-| `src` | A nanoodle share URL, or a bare `#g=...` fragment. All four fragment tags are understood: `#g=` (gzip graph), `#j=` (plain graph), `#a=` (gzip app), `#a=u` (plain app). App embeds show the app's name. |
-| `height` | Canvas height in px. Default `340`, clamped to `160–1200`. |
-
-Behavior worth knowing:
-
-- **Read-only viewer.** Field contents (prompts, uploads) are never shown —
-  only structure: node cards with their type emoji/label (or custom name) and
-  the wires between them. Running happens one click away, in nanoodle.
-- **Graceful fallback.** An undecodable `src` still renders the frame and the
-  Open-in-nanoodle button — a broken preview never becomes a dead end.
-  Missing or removed sources show the same fallback; unsafe URL schemes
-  target the nanoodle home page. Encoded and decoded payloads are limited
-  to 8 MiB.
-- **Responsive lifecycle.** Source changes cancel pending decodes. Height and
-  container-width changes redraw the current graph without decoding it again;
-  disconnected elements release their observer and cancel pending work.
-- **Full share URLs only.** `link.nanoodle.com` short links can't be decoded
-  without a network round-trip, so embed the full-length link (the graph is
-  in the fragment). The share popover's copy button gives you exactly that.
-- **Self-contained.** No external requests of any kind, so it works under
-  strict CSPs (`default-src 'self'`) and in offline docs.
-
-## Development
-
-```bash
-npm test          # node --test — decode, layout, fallback logic (Node 22.23.5+, 24.22.3+, or 26.13.1+)
-open demo.html    # serve the folder and eyeball the element
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-The pure helpers (`decodeShareUrl`, `layoutGraph`, `openUrl`, `TYPE_META`)
-are exported for reuse and tests; the custom element registers itself only in
-browsers.
+4. Visit [the page](http://127.0.0.1:8000/). Two Text steps point to
+   **Greeting**. Expand the step list to see how they connect.
+5. Choose **Open in nanoodle**, then **Run**. You should see `Hello, world!`.
+   Change the second text to `reader!` and run again. The result is
+   `Hello, reader!`. Both runs are local and free.
 
-## Roadmap
+## Show your own workflow
 
-- Live run inside the embed via [nanoodle-js](https://github.com/nanoodlecom/nanoodle-js)
-  (`nanoodle/browser`), bring-your-own-key — the engine already runs in
-  browsers; the embed just needs a key affordance that meets the privacy bar.
-- CDN copy-paste snippet. npm releases are versioned separately; source changes
-  on `main` require a package release before npm consumers receive them.
+Open a graph in [Nanoodle](https://nanoodle.com/), choose **Share workflow**
+and copy the entire link into `src`. For an existing recipe, use its
+**Portable link**, for example
+[Join two shots](https://github.com/nanoodlecom/awesome-noodles/blob/main/recipes/join-two-shots.md).
+Keep everything after the `#`. A shortened URL or a link ending in an
+ellipsis doesn't contain a complete graph.
+
+**Check the link before posting it.** The diagram shows names and
+connections. It hides prompts and uploaded files, but anyone with the link
+can decode everything stored in it. Remove private material from the graph
+before sharing it. Opening the editor lets the reader run the workflow.
+Model calls can spend the reader's balance.
+
+| Attribute | What to put there |
+| --- | --- |
+| `src` | A complete workflow or app share link, or its fragment. Graphs use `#g=` or `#j=`. Apps use `#a=`, including the uncompressed `#a=u` form. |
+| `height` | Diagram height in pixels. The default is 340, with a range of 160 to 1200. Longer diagrams scroll inside that space. |
+
+The preview uses the editor's column order. If the columns don't fit, it
+stacks them from top to bottom. Arrows point from a source to the step that
+uses it. The expandable list shows full labels and input step numbers.
+
+A shortcut like [the lighthouse exercise](https://nanoodle.com/#library=inspect-four-frames)
+names a graph the editor can load. Its URL omits the graph data. The embed
+keeps the link and explains how to get a preview. The same applies to
+`#field=` and `#example=` shortcuts.
+
+## Use the module in a project
+
+For a bundler, install `noodle-embed` from npm and add `import "noodle-embed";`
+to your browser entry point. Include the element from the greeting example.
+Load the module only once per page. Use the current source file above for
+changes since the last npm release.
+
+- Once loaded, the module makes no network requests to draw the diagram.
+  It needs no dependencies or credentials. A content security policy must
+  allow its module, styles and inline positioning.
+- Replacing `src` cancels any pending decode. Changes in width or height
+  reuse the decoded graph. Decoded payloads are limited to 8 MiB, and
+  compressed input has the same byte limit.
+- Invalid data displays a message. The button keeps HTTP or HTTPS links.
+  Missing links and unsupported URL schemes lead to the Nanoodle home page.
+
+## Work on the examples
+
+In a checkout of this repository, run `npm test` with a supported Node
+version (see [package.json](package.json)). Start the local server above
+and visit [the demo](http://127.0.0.1:8000/demo.html). Try the greeting,
+the two-shot edit and the library shortcut on a narrow screen.
+
+To run the browser checks, install Playwright and its Chromium browser for
+development. You can also set `NANOODLE_PLAYWRIGHT` to the path of an
+existing Playwright `index.mjs` and `NANOODLE_CHROMIUM` to a browser executable.
+
+```sh
+npm install --no-save --package-lock=false playwright@1.62.1
+npx playwright install chromium
+node scripts/check-previews.mjs
+```
+
+If you have a sibling [site checkout](https://github.com/nanoodlecom/nanoodle),
+use `NANOODLE_SITE=../nanoodle node scripts/check-previews.mjs`. This draws
+every editable example at four widths and checks card spacing, text, wires
+and destinations. The browser uses local files only.
+
+The module exports `decodeShareUrl`, `layoutGraph`, `layoutPreview`,
+`openUrl` and `TYPE_META`. Use `layoutGraph` for the original proportions
+and `layoutPreview` for readable cards and a step list.
 
 ## Publishing to npm
 
