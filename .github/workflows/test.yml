@@ -90,6 +90,29 @@ jobs:
       # Zero npm deps and no lockfile — nothing to install; node --test runs
       # the offline suite directly.
       - run: npm test
+      - name: Fetch public workflow data for the browser test
+        if: matrix.node == '24.22.3'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: nanoodlecom/nanoodle
+          persist-credentials: false
+          path: preview-data
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /examples/**/*.json
+            /guide/greeting.json
+            /guide/fox-view.json
+            /noodle-graph.json
+            /scripts/fixtures/iron-verdict-open-url.txt
+      - name: Read all example diagrams on narrow and wide screens
+        if: matrix.node == '24.22.3'
+        env:
+          NANOODLE_SITE: preview-data
+          NANOODLE_PLAYWRIGHT: ${{ runner.temp }}/browser/node_modules/playwright/index.mjs
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save --package-lock=false playwright@1.62.1
+          node "$RUNNER_TEMP/browser/node_modules/playwright/cli.js" install --with-deps chromium
+          node scripts/check-previews.mjs
 
   package:
     name: Pack tested npm distribution

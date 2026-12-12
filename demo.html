@@ -1,18 +1,64 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>noodle-embed demo</title>
-<script type="module" src="./noodle-embed.mjs"></script>
-<style>
-  body { max-width: 720px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; }
-</style>
-<h1>noodle-embed demo</h1>
-<p>A nanoodle workflow, rendered read-only from its share link — decoded
-entirely in your browser, no fetch:</p>
-<noodle-embed src="https://nanoodle.com/#g=H4sIAAAAAAAAA03PwWrDMBCE4VdZ5rwB202h6Dl6KzmISHaXWCsjb0KM0bsXk5r4PHP4_hUPuJahOcQZ7meFBDhoC4YtU4SDxaeB8YT7ahgLXNs1jF7iGGa49bU7eCox0OQ1ePKzlaz-bhSK9CY6UH7EQhqznkYx-s63JZM3Uhl-jekqGpM3uTJ9fKaEWnmXdG-JJD_EF-Xc_Vuao6XWC2MUvR1Sxi2lLzlt1i1zz5tysT2vMiwfD937MJWcJkOtl_oHaw3NGy4BAAA"></noodle-embed>
-<p>Taller, with a custom height:</p>
-<noodle-embed height="420" src="https://nanoodle.com/#g=H4sIAAAAAAAAA03PwWrDMBCE4VdZ5rwB202h6Dl6KzmISHaXWCsjb0KM0bsXk5r4PHP4_hUPuJahOcQZ7meFBDhoC4YtU4SDxaeB8YT7ahgLXNs1jF7iGGa49bU7eCox0OQ1ePKzlaz-bhSK9CY6UH7EQhqznkYx-s63JZM3Uhl-jekqGpM3uTJ9fKaEWnmXdG-JJD_EF-Xc_Vuao6XWC2MUvR1Sxi2lLzlt1i1zz5tysT2vMiwfD937MJWcJkOtl_oHaw3NGy4BAAA"></noodle-embed>
-<p>A broken link degrades to the button:</p>
-<noodle-embed src="https://nanoodle.com/#g=notavalidpayload"></noodle-embed>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview a workflow · noodle-embed</title>
+  <script type="module" src="./noodle-embed.mjs"></script>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; padding: 0 18px 3rem; background: #f8f8f4; color: #171b29; font: 1rem/1.55 system-ui, sans-serif }
+    main { max-width: 48rem; margin: 0 auto }
+    header { padding: 2rem 0 1.5rem }
+    h1, h2 { line-height: 1.2; letter-spacing: -.03em; text-wrap: balance }
+    h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin: .65rem 0 .75rem }
+    h2 { font-size: 1.45rem; margin: 0 }
+    p { max-width: 68ch; margin: .55rem 0 0 }
+    section { border-top: 1px solid #d8dad7; padding: 1.5rem 0 }
+    .label { font-size: .9rem; font-weight: 700; color: #16605c }
+    a { color: #145f5b; text-underline-offset: 3px }
+    samp { font-size: .96em; background: #dceee8; padding: .1em .3em; border-radius: .2em }
+    noodle-embed { display: block; margin-top: 1rem }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="label">🍜 noodle-embed</div>
+    <h1>Preview a workflow</h1>
+    <p>Follow the arrows or expand the step list below each diagram. These previews
+      run no models. Choose <strong>Open in nanoodle</strong> to try either example for free.</p>
+  </header>
+
+  <section>
+    <h2>Join two pieces of text</h2>
+    <p>Two Text steps feed one Join step named <strong>Greeting</strong>.
+      In the editor, choose <strong>Run</strong> to see <samp>Hello, world!</samp>
+      Change the second text to <samp>reader!</samp> and run it again.</p>
+    <noodle-embed src="https://nanoodle.com/#g=H4sIAAAAAAAC_5WPQQ7CIBBFr6KzZmGpKy6gdzAuapgalEJDibZpuLszaUgxaUxcDR8-b_6f4QWqEuCMBnUUYHnWpL3GAdRlBr4AV4GAOPVI54hjJDWS_yBgWkZr0Gr6MC_PCs5orYeURCbIn4QtxNsHq_clo14ZD28cKdd0rE4BMRp3z9QFK-UXdsCerGJHxCs3dc-ioeWGbfAdO7l9bt37EHPmROt9aahXQ1MEtXIDJv-A3Thj-gDGxx5TnQEAAA" height="232">
+      <a href="https://nanoodle.com/#g=H4sIAAAAAAAC_5WPQQ7CIBBFr6KzZmGpKy6gdzAuapgalEJDibZpuLszaUgxaUxcDR8-b_6f4QWqEuCMBnUUYHnWpL3GAdRlBr4AV4GAOPVI54hjJDWS_yBgWkZr0Gr6MC_PCs5orYeURCbIn4QtxNsHq_clo14ZD28cKdd0rE4BMRp3z9QFK-UXdsCerGJHxCs3dc-ioeWGbfAdO7l9bt37EHPmROt9aahXQ1MEtXIDJv-A3Thj-gDGxx5TnQEAAA">Open the greeting in Nanoodle</a>
+    </noodle-embed>
+  </section>
+
+  <section>
+    <h2>Cut between two camera angles</h2>
+    <p>The two videos feed <strong>Both shots</strong> in order.
+      Open the workflow, choose <strong>Use sample</strong>, then <strong>Run</strong>.
+      Watch for the cut and listen for sound in both shots.</p>
+    <noodle-embed src="https://nanoodle.com/#g=H4sIAAAAAAAAA5WSP4_bMAzFvwrB2XdInKTIaWyBDrdegQ69DqrFREJk0pCYfwj83QvZuThBO7STAOq9n8gnXvCAZl4hi6OM5scFg0ODWW1SrFDPHaHBRtqWuBTYtqXwVu7BUyKscBMouozmgo1ESWjwTDHKsfjppGjwVQKDHgWyF80QGCQ5Su_8zl_2CpskLQgTNLalZMHyNhKogGVRTwmOPkSCHVEXeAvqCbLs2Y1Gso0fwM-FN3Z2DOrha0hZxxv4brXxg1OT5Rw0CINlBzFkJQb1SfbbUZGpEXZX4zdPsBlATQwdZNI8iDbJtgTZ246esa_whGY5q_CM5mVW4RHNop711TVOtTua0jzsuyjW3SfX35KdmsYRWq8H6qeRWq-XN2pj26fmH7Fv00yP3OXLX8DS_gpMD_9_LZzQrBf14KyXqw_n7ZnPouNf5Ie9cOT2HZqNjZn6_meFMfDubt3ifFH0SdqiLrs4hdZJKit0CI6kBK1yp5kam2Rz7G-TxPnqT_BHbv9NrvHavEOzqJDLuep_A1VDjCVDAwAA">
+      <a href="https://nanoodle.com/#library=join-two-shots">Open the two-shot edit in Nanoodle</a>
+    </noodle-embed>
+  </section>
+
+  <section>
+    <h2>What if I only have a shortcut?</h2>
+    <p>This link names a library example. It opens the editor, where you can
+      extract four stills from a video. Choose <strong>Share workflow</strong>
+      and copy the full link to show a diagram here.</p>
+    <noodle-embed src="https://nanoodle.com/#library=inspect-four-frames">
+      <a href="https://nanoodle.com/#library=inspect-four-frames">Open the four-frame exercise in Nanoodle</a>
+    </noodle-embed>
+  </section>
+</main>
+</body>
 </html>
